@@ -1,0 +1,339 @@
+:root {
+    --culoare-primara: #4A90E2; /* Un albastru vibrant */
+    --culoare-secundara: #F5A623; /* Un portocaliu energic */
+    --culoare-tertiala: #FF7B8E; /* Un roz deschis */
+    --culoare-fundal: #F8F9FA; /* Un gri foarte deschis */
+    --culoare-text: #2C3E50; /* Un gri închis, elegant */
+    --culoare-umbra: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Stiluri pentru meniul de navigatie */
+nav {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--culoare-primara);
+    text-decoration: none;
+    transition: color 0.3s ease-in-out;
+}
+
+.logo:hover {
+    color: var(--culoare-secundara);
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--culoare-text);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s ease-in-out;
+}
+
+.nav-links li a:hover {
+    color: var(--culoare-primara);
+}
+
+/* Stiluri pentru header */
+.header-section {
+    position: relative;
+    height: 90vh;
+    background: linear-gradient(135deg, var(--culoare-primara), var(--culoare-secundara));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.header-content {
+    position: relative;
+    z-index: 3;
+    max-width: 900px;
+    padding: 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.header-content h1 {
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px var(--culoare-umbra);
+}
+
+.header-content h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-top: 0;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.header-content p {
+    font-size: 1.5rem;
+    font-weight: 300;
+}
+
+/* Stiluri generale pentru sectiuni */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 50px;
+    color: var(--culoare-primara);
+    position: relative;
+    display: inline-block;
+}
+
+.section-heading::after {
+    content: '';
+    display: block;
+    width: 80%;
+    height: 4px;
+    background: var(--culoare-secundara);
+    margin: 10px auto 0;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform 0.5s ease-in-out;
+}
+
+.section:hover .section-heading::after {
+    transform: scaleX(1);
+}
+
+/* Stiluri pentru carduri */
+.card {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--culoare-umbra);
+    padding: 30px;
+    margin-bottom: 30px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 45px var(--culoare-umbra);
+}
+
+.card h4 {
+    color: var(--culoare-primara);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 0;
+}
+
+.card p {
+    font-size: 1rem;
+    color: #555;
+}
+
+.card i {
+    color: var(--culoare-tertiala);
+}
+
+.card i {
+    font-size: 3rem;
+    color: var(--culoare-tertiala);
+    margin-bottom: 15px;
+}
+
+/* Stiluri pentru butoane */
+.btn-cta {
+    background-color: var(--culoare-secundara);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+    box-shadow: 0 5px 15px rgba(245, 166, 35, 0.3);
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.btn-cta:hover {
+    background-color: var(--culoare-primara);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4);
+}
+
+.btn-cta-small {
+    background-color: var(--culoare-secundara);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+    box-shadow: 0 5px 15px rgba(245, 166, 35, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 5px;
+}
+
+.btn-cta-small:hover {
+    background-color: var(--culoare-primara);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4);
+}
+
+/* Stiluri pentru galerie */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--culoare-umbra);
+    transition: transform 0.3s ease-in-out;
+    height: 300px; /* Inaltime uniforma pentru toate pozele */
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover; /* Cheia pentru a decupa si a umple spatiul */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Stiluri pentru footer */
+.footer {
+    background-color: var(--culoare-text);
+    color: white;
+    padding: 50px 0;
+    text-align: center;
+}
+
+.footer .social-icons a {
+    color: white;
+    margin: 0 10px;
+    font-size: 1.5rem;
+    transition: color 0.3s ease-in-out;
+}
+
+.footer .social-icons a:hover {
+    color: var(--culoare-secundara);
+}
+
+.contact-info-footer {
+    margin-bottom: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .nav-links {
+        gap: 15px;
+    }
+    .header-content h1 {
+        font-size: 3rem;
+    }
+    .header-content h2 {
+        font-size: 1.5rem;
+    }
+    .header-content p {
+        font-size: 1.2rem;
+    }
+    .section-heading {
+        font-size: 2rem;
+    }
+    .card {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr; /* O singura coloana pentru ecrane mici */
+    }
+}
+
+/* Animații Keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
